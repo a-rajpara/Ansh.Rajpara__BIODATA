@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202124">
+
+  <title>Document Viewer</title>
+  <meta name="description" content="View the latest version of this document online.">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">▤</span>
+      <span id="document-title">Ansh Rajpara-Biodata</span>
+    </div>
+  </header>
+
+  <main class="viewer">
+
+    <nav class="toolbar" aria-label="Document controls">
+
+      <div class="toolbar-group page-controls">
+        <button id="prev-page" class="tool-btn" disabled title="Previous page">
+          ‹
+        </button>
+
+        <div class="page-counter">
+          <input id="page-number" type="number" min="1" value="1"
+                 aria-label="Current page">
+          <span>/</span>
+          <span id="page-count">–</span>
+        </div>
+
+        <button id="next-page" class="tool-btn" disabled title="Next page">
+          ›
+        </button>
+      </div>
+
+      <div class="toolbar-group zoom-controls">
+        <button id="zoom-out" class="tool-btn" disabled title="Zoom out">
+          −
+        </button>
+
+        <span id="zoom-level">100%</span>
+
+        <button id="zoom-in" class="tool-btn" disabled title="Zoom in">
+          +
+        </button>
+
+        <button id="fit-width" class="tool-btn fit-btn" disabled>
+          Fit width
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="fullscreen-btn" class="tool-btn" title="Full screen">
+          ⛶
+        </button>
+      </div>
+
+    </nav>
+
+    <section class="document-area" id="document-area">
+
+      <div id="loading-message" class="message">
+        <div class="loader"></div>
+        <p>Please wait...</p>
+      </div>
+
+      <div id="empty-message" class="message" hidden>
+        <div class="empty-icon">▤</div>
+        <h2>Your document viewer is ready</h2>
+        <p>Your PDF has not been added yet.</p>
+        <label for="local-pdf" class="upload-btn">
+          Open a sample PDF
+        </label>
+        <input type="file" id="local-pdf" accept="application/pdf"
+               hidden>
+        <p class="small-note">
+          This previews a PDF locally. Nothing is uploaded.
+        </p>
+      </div>
+
+      <div id="error-message" class="message" hidden>
+        <div class="empty-icon">!</div>
+        <h2>Unable to load document</h2>
+        <p id="error-details">Please try again later.</p>
+      </div>
+
+      <div id="pdf-pages" class="pdf-pages"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span id="last-updated">Online document</span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
