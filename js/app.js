@@ -1,7 +1,7 @@
 import * as pdfjsLib from "../pdfjs/build/pdf.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "../pdfjs/build/pdf.worker.mjs";
+  new URL("../pdfjs/build/pdf.worker.mjs", import.meta.url).toString();
 
 // Document configuration
 const CONFIG = {
