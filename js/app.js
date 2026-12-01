@@ -13,22 +13,12 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 
 const elements = {
-  lastUpdated: $("last-updated"),
   area: $("document-area"),
   pages: $("pdf-pages"),
   loading: $("loading-message"),
   empty: $("empty-message"),
   error: $("error-message"),
   errorDetails: $("error-details"),
-  pageNumber: $("page-number"),
-  pageCount: $("page-count"),
-  prev: $("prev-page"),
-  next: $("next-page"),
-  zoomIn: $("zoom-in"),
-  zoomOut: $("zoom-out"),
-  zoomLevel: $("zoom-level"),
-  fitWidth: $("fit-width"),
-  fullscreen: $("fullscreen-btn"),
   localPdf: $("local-pdf")
 };
 
@@ -41,8 +31,6 @@ let currentFileUrl = null;
 let renderTasks = [];
 
 // Initial configuration
-elements.lastUpdated.textContent = "Online document";
-
 const getDocumentUrl = () => {
   const url = new URL(CONFIG.file, location.href);
   url.searchParams.set("v", CONFIG.version);
@@ -225,48 +213,6 @@ async function renderDocument() {
   for (let page = 1; page <= pdfDocument.numPages; page++) {
     await renderPage(page);
   }
-
-  updateControls();
-}
-
-// Update toolbar
-function updateControls() {
-  elements.pageNumber.value = currentPage;
-  elements.pageCount.textContent = pdfDocument?.numPages ?? "–";
-
-  elements.prev.disabled = !pdfDocument || currentPage <= 1;
-  elements.next.disabled =
-    !pdfDocument || currentPage >= pdfDocument.numPages;
-
-  elements.zoomIn.disabled = !pdfDocument;
-  elements.zoomOut.disabled = !pdfDocument;
-  elements.fitWidth.disabled = !pdfDocument;
-
-  elements.zoomLevel.textContent =
-    `${Math.round(zoom * 100)}%`;
-}
-
-// Navigate to page
-function goToPage(number) {
-  if (!pdfDocument) return;
-
-  currentPage = Math.max(
-    1,
-    Math.min(pdfDocument.numPages, number)
-  );
-
-  const page = elements.pages.querySelector(
-    `[data-page="${currentPage}"]`
-  );
-
-  if (page) {
-    elements.area.scrollTo({
-      top: page.offsetTop - elements.pages.offsetTop,
-      behavior: "smooth"
-    });
-  }
-
-  updateControls();
 }
 
 // Load PDF
@@ -312,46 +258,6 @@ async function loadPDF(source, isLocal = false) {
   }
 }
 
-// Navigation
-elements.prev.addEventListener("click", () => {
-  goToPage(currentPage - 1);
-});
-
-elements.next.addEventListener("click", () => {
-  goToPage(currentPage + 1);
-});
-
-elements.pageNumber.addEventListener("change", () => {
-  goToPage(Number(elements.pageNumber.value));
-});
-
-// Zoom
-elements.zoomIn.addEventListener("click", async () => {
-  fitWidthMode = false;
-  zoom = Math.min(zoom + 0.15, 3);
-  await renderDocument();
-});
-
-elements.zoomOut.addEventListener("click", async () => {
-  fitWidthMode = false;
-  zoom = Math.max(zoom - 0.15, 0.4);
-  await renderDocument();
-});
-
-elements.fitWidth.addEventListener("click", async () => {
-  fitWidthMode = true;
-  await renderDocument();
-});
-
-// Full screen
-elements.fullscreen.addEventListener("click", async () => {
-  if (!document.fullscreenElement) {
-    await elements.area.requestFullscreen();
-  } else {
-    await document.exitFullscreen();
-  }
-});
-
 // Local PDF selection
 elements.localPdf.addEventListener("change", event => {
   const file = event.target.files[0];
@@ -378,5 +284,4 @@ async function startViewer() {
   await loadPDF(getDocumentUrl());
 }
 
-updateControls();
 startViewer();
