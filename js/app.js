@@ -375,22 +375,7 @@ window.addEventListener("resize", () => {
 // Start viewer
 async function startViewer() {
   showLoading();
-
-  try {
-    const response = await fetch(getDocumentUrl(), {
-      method: "HEAD"
-    });
-
-    if (!response.ok) {
-      showEmpty();
-      return;
-    }
-
-    await loadPDF(getDocumentUrl());
-
-  } catch {
-    showEmpty();
-  }
+  await loadPDF(getDocumentUrl());
 }
 
 updateControls();
