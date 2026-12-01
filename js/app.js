@@ -5,7 +5,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 
 // Document configuration
 const CONFIG = {
-  file: "assets/Ansh Rajpara-Biodata.pdf",
+  file: "assets/Ansh Rajpara - Biodata.pdf",
   version: "1"
 };
 
