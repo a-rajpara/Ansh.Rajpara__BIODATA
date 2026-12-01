@@ -5,8 +5,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 
 // Document configuration
 const CONFIG = {
-  title: "Ansh Rajpara-Biodata",
-  file: "assets/sample.pdf",
+  file: "assets/Ansh Rajpara-Biodata.pdf",
   version: "1"
 };
 
@@ -14,7 +13,6 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 
 const elements = {
-  title: $("document-title"),
   lastUpdated: $("last-updated"),
   area: $("document-area"),
   pages: $("pdf-pages"),
@@ -43,7 +41,6 @@ let currentFileUrl = null;
 let renderTasks = [];
 
 // Initial configuration
-elements.title.textContent = CONFIG.title;
 elements.lastUpdated.textContent = "Online document";
 
 const getDocumentUrl = () => {
