@@ -87,7 +87,7 @@ async function renderPage(pageNumber) {
   annotation.subtype === "Link" &&
   (annotation.url || annotation.unsafeUrl));
 
-  const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+  const outputScale = Math.min(window.devicePixelRatio || 1, 4);
 
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -265,17 +265,6 @@ elements.localPdf.addEventListener("change", event => {
   if (file) {
     loadPDF(file, true);
   }
-});
-
-// Re-render on resizing
-let resizeTimer;
-
-window.addEventListener("resize", () => {
-  clearTimeout(resizeTimer);
-
-  resizeTimer = setTimeout(() => {
-    if (pdfDocument) renderDocument();
-  }, 250);
 });
 
 // Start viewer
