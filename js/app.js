@@ -87,7 +87,7 @@ async function renderPage(pageNumber) {
   annotation.subtype === "Link" &&
   (annotation.url || annotation.unsafeUrl));
 
-  const outputScale = Math.min(window.devicePixelRatio || 1, 4);
+  const outputScale = Math.min(window.devicePixelRatio || 1, 5);
 
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
